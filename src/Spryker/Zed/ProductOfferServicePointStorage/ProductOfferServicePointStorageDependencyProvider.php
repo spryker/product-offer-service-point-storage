@@ -162,6 +162,8 @@ class ProductOfferServicePointStorageDependencyProvider extends AbstractBundleDe
     }
 
     /**
+     * @api
+     *
      * @deprecated Use {@link \Spryker\Zed\ProductOfferServicePointStorage\ProductOfferServicePointStorageDependencyProvider::getProductOfferServiceCollectionStorageFilterPlugins()} instead.
      *
      * @return list<\Spryker\Zed\ProductOfferServicePointStorageExtension\Dependeency\Plugin\ProductOfferServiceStorageFilterPluginInterface>
@@ -172,6 +174,8 @@ class ProductOfferServicePointStorageDependencyProvider extends AbstractBundleDe
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Zed\ProductOfferServicePointStorageExtension\Dependency\Plugin\ProductOfferServiceCollectionStorageFilterPluginInterface>
      */
     protected function getProductOfferServiceCollectionStorageFilterPlugins(): array
