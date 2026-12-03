@@ -126,7 +126,10 @@ class ProductOfferServiceStorageWriter implements ProductOfferServiceStorageWrit
             $productOfferServicesTransfers = $this->executeProductOfferServiceStorageFilterPlugins($productOfferServicesTransfers);
             $productOfferServicesTransfers = $this->executeProductOfferServiceCollectionStorageFilterPlugins($productOfferServicesTransfers);
 
-            $processedProductOfferIds += $this->writeCollectionPerStore($productOfferServicesTransfers, $storeTransfers);
+            $processedProductOfferIds = array_merge(
+                $processedProductOfferIds,
+                $this->writeCollectionPerStore($productOfferServicesTransfers, $storeTransfers),
+            );
         }
 
         /** @var list<int> $productOfferIdsToDelete */
