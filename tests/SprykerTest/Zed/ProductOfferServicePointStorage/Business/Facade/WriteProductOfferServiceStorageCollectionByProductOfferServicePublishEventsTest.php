@@ -9,6 +9,7 @@ namespace SprykerTest\Zed\ProductOfferServicePointStorage\Business\Facade;
 
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\EventEntityTransfer;
+use Orm\Zed\ProductOfferServicePointStorage\Persistence\SpyProductOfferServiceStorageQuery;
 use SprykerTest\Zed\ProductOfferServicePointStorage\ProductOfferServicePointStorageBusinessTester;
 
 /**
@@ -104,5 +105,17 @@ class WriteProductOfferServiceStorageCollectionByProductOfferServicePublishEvent
             $expectedStore,
             $expectedData,
         );
+    }
+
+    public function testWriteProductOfferServiceStorageCollectionByProductOfferServicePublishEventsDoesNotPersistStorageDataWhenEventHasNoId(): void
+    {
+        // Arrange
+        $eventEntityTransfer = new EventEntityTransfer();
+
+        // Act
+        $this->tester->getFacade()->writeProductOfferServiceStorageCollectionByProductOfferServicePublishEvents([$eventEntityTransfer]);
+
+        // Assert
+        $this->assertSame(0, SpyProductOfferServiceStorageQuery::create()->count());
     }
 }
